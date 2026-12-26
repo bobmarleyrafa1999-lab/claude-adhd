@@ -95,8 +95,14 @@ Tag tasks when capturing (`--energy low|high`, or the dashboard's edit panel). T
 
 Start a session (or run `node scripts/server.mjs`) and open **http://127.0.0.1:37987**:
 
-![Dashboard — reminders, stats and charts](docs/dashboard-reminders.png)
+![Dashboard, light theme](docs/dashboard-light.png)
 
+![Dashboard, dark theme](docs/dashboard-dark.png)
+
+- one NOW thread, three NEXT, the rest PARKED (closed until you open it), then reminders
+- colour key: red = now, amber = decide (a question waiting on you), green = done
+- light and dark themes; **Theme** switches between auto, light and dark
+- **Stats** and **Find** open the numbers, graphs, search and projects when you want them
 - projects list, current project, finished-vs-open stats, day streak, this-week summary
 - 14-day completion/added graphs (inline SVG, no CDN)
 - reminders panel: add/edit/handled/delete

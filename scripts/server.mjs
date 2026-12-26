@@ -14,6 +14,7 @@
 //
 // Routes:
 //   GET  /            dashboard page
+//   GET  /fonts/*     self-hosted dashboard fonts
 //   GET  /api/ping    health check
 //   GET  /api/state   full state JSON (items, projects, stats, claude-mem)
 //   POST /api/mark    { id, status: done|dismissed|open }
@@ -318,6 +319,16 @@ export function startServer(portOverride) {
         return send(res, 200, fs.readFileSync(file, 'utf8'), 'text/html; charset=utf-8');
       } catch {
         return send(res, 404, 'dashboard not found');
+      }
+    }
+
+    // Dashboard fonts. Fixed names only, so a path can never escape the folder.
+    const font = url.match(/^\/fonts\/([a-z-]+\.woff2)$/);
+    if (font) {
+      try {
+        return send(res, 200, fs.readFileSync(path.join(ROOT, 'dashboard', 'fonts', font[1])), 'font/woff2');
+      } catch {
+        return send(res, 404, JSON.stringify({ error: 'not found' }));
       }
     }
 
