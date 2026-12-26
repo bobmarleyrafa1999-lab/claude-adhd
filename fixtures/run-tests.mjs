@@ -355,6 +355,11 @@ check(
 );
 check('GET /api/state unaffected', (await fetch(`http://127.0.0.1:${srvPort}/api/state`)).status === 200);
 
+// self-hosted fonts: served, and nothing else in or above the folder is
+const font = await fetch(`http://127.0.0.1:${srvPort}/fonts/lexend-latin.woff2`);
+check('dashboard font served', font.status === 200 && font.headers.get('content-type') === 'font/woff2');
+check('non-font path refused', (await fetch(`http://127.0.0.1:${srvPort}/fonts/..%2findex.html`)).status === 404);
+
 // oversize body -> 413, server stays alive
 const bigBody = JSON.stringify({ summary: 'x'.repeat(20 * 1024) });
 const bigRes = await fetch(`http://127.0.0.1:${srvPort}/api/add`, {
